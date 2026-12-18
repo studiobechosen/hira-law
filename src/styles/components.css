@@ -1,4 +1,4 @@
-.concept-banner,.concept-note{display:flex;gap:var(--s3);align-items:flex-start;background:var(--gold-tint);border-left:4px solid var(--gold);padding:var(--s3) var(--s4);border-radius:0 2px 2px 0;font-size:var(--fs-small);line-height:1.5;color:var(--ink)}
+.concept-banner,.concept-note{display:flex;gap:var(--s3);align-items:flex-start;background:var(--flag);border-left:4px solid #7A5900;padding:var(--s3) var(--s4);border-radius:0 2px 2px 0;font-size:var(--fs-small);line-height:1.5;color:var(--ink)}
 .concept-banner{margin-bottom:var(--s6)}
 .concept-note{margin-top:var(--s4)}
 .concept-banner .icon,.concept-note .icon{width:20px;height:20px;margin-top:2px;color:var(--gold-deep)}
@@ -30,7 +30,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .btn[disabled]{opacity:.8;cursor:progress}
 
 /* ---------- sticky bar (mobile) ---------- */
-.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;height:calc(var(--bar-h) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--charcoal);border-top:1px solid var(--gold-light);transition:transform var(--t-base) var(--ease)}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;height:calc(var(--bar-h) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--charcoal);border-top:0;transition:transform var(--t-base) var(--ease)}
 .bar-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;color:var(--ivory);font-weight:600;font-size:1.0625rem;text-decoration:none}
 .bar-btn+.bar-btn{border-left:1px solid rgba(250,247,240,.25)}
 .bar-btn:hover{color:var(--ivory);background:var(--ink);text-decoration:none}
@@ -38,4 +38,4 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 body.bar-hidden .sticky-bar{transform:translateY(105%)}
 @media (min-width:768px){.sticky-bar{display:none}}
 
-.concept-tag{display:inline-block;margin:0;padding:2px 8px;font-size:.8125rem;font-weight:600;color:var(--ink);background:var(--gold-tint);border:1px dashed var(--gold-deep);border-radius:2px}
+.concept-tag{display:inline-block;margin:0;padding:2px 8px;font-size:.8125rem;font-weight:600;color:var(--ink);background:var(--flag);border:1px dashed #7A5900;border-radius:6px}

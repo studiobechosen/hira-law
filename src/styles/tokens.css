@@ -10,9 +10,9 @@
 @font-face{font-family:"Albert Fallback";src:local("Arial"),local("Helvetica");size-adjust:104%;ascent-override:92%;descent-override:24%;line-gap-override:0%}
 
 :root{
-  --gold:#9E7102;--gold-deep:#7A5900;--gold-light:#C9971C;--gold-tint:#F1E6C8;--charcoal:#303030;
-  --ink:#1F2022;--muted:#5A5A5E;--line:rgba(31,32,34,.14);--ivory:#FAF7F0;--stone:#EFEADF;--white:#FFFFFF;--night:#171819;
-  --error:#B3261E;--success:#2F6B4F;--navy:#1B3A4B;--field-border:#767679;
+  --gold:#1B1A33;--gold-deep:#1B1A33;--gold-light:#FFFFFF;--gold-tint:#E7E7E1;--charcoal:#2C2B4A;--flag:#F6E7B8;
+  --ink:#1B1A33;--muted:#5F5E70;--line:rgba(27,26,51,.12);--ivory:#F1F1ED;--stone:#E7E7E1;--white:#FFFFFF;--night:#1B1A33;
+  --error:#B3261E;--success:#2F6B4F;--navy:#1B1A33;--field-border:#767679;
   --font-head:"Albert Sans","Albert Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-serif:"Cormorant Garamond","Cormorant Fallback",Georgia,"Times New Roman",serif;
   --font-body:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --fs-body:1.0625rem;--fs-lg:1.1875rem;--fs-small:.9375rem;

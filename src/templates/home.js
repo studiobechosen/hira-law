@@ -96,7 +96,7 @@ export default function home({ site, copy, esc, T }) {
     </article>`).join('');
 
   const careH = esc(c.care.h2).replace(/client-care/, '<span class="nowrap">client-care</span>').replace(/(\S+)$/, '<em>$1</em>');
-  const faq = c.faq.items.map((f, i) => `<details class="faq-item" name="faq"${i === 0 ? ' open' : ''}><summary><span class="faq-q">${esc(f.q)}</span><span class="faq-pm" aria-hidden="true"></span></summary><div class="faq-a"><p>${esc(f.a)}${f.link_href ? ` <a href="${esc(f.link_href)}">${esc(f.link_label)}</a>.` : ''}</p></div></details>`).join('');
+  const faq = c.faq.items.map((f, i) => `<details class="faq-item" name="faq"${i === 0 ? ' open' : ''}><summary><span class="faq-q">${esc(f.q)}</span><span class="faq-pm" aria-hidden="true"></span></summary><div class="faq-a"><div class="faq-a-in"><p>${esc(f.a)}${f.link_href ? ` <a href="${esc(f.link_href)}">${esc(f.link_label)}</a>.` : ''}</p></div></div></details>`).join('');
   const unconfirmedTopics = ['family', 'ending', 'refused', 'abroad'];
   const options = topicOptions.map(([v, l]) => `<option value="${v}">${esc(l)}${site.concept_notes && unconfirmedTopics.includes(v) ? ' (concept: Arslan to confirm)' : ''}</option>`).join('');
   const e = c.enquiry;

@@ -24,9 +24,35 @@
     if (wide.addEventListener) wide.addEventListener('change', onWide);
   }
 
+  // ---- word-by-word heading entrance (ease-out, staggered) ----
+  var heads = d.querySelectorAll('.hero h1, main h2, .cta-title, .page-head h1');
+  if (!reduce) {
+    root.classList.add('js');
+    heads.forEach(function (h) {
+      var k = 0;
+      var walk = function (node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+          if (c.nodeType === 3) {
+            var frag = d.createDocumentFragment();
+            c.nodeValue.split(/(\s+)/).forEach(function (t) {
+              if (!t) return;
+              if (/^\s+$/.test(t)) { frag.appendChild(d.createTextNode(' ')); return; }
+              var w = d.createElement('span'); w.className = 'w';
+              var i = d.createElement('span'); i.className = 'wi'; i.textContent = t;
+              i.style.setProperty('--d', Math.min(k++, 14) * 55 + 'ms');
+              w.appendChild(i); frag.appendChild(w);
+            });
+            node.replaceChild(frag, c);
+          } else if (c.nodeType === 1) walk(c);
+        });
+      };
+      walk(h); h.classList.add('hsplit');
+    });
+  }
+
   // ---- reveal on scroll and swoosh draw (once) ----
   d.querySelectorAll('.reveal-group').forEach(function (g) { Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--i', i % 4); }); });
-  var targets = d.querySelectorAll('.reveal, .reveal-group');
+  var targets = d.querySelectorAll('.reveal, .reveal-group, .hsplit');
   var swooshes = d.querySelectorAll('.swoosh:not(.swoosh--static)');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
@@ -46,6 +72,57 @@
     swooshes.forEach(function (s) { s.classList.add('is-drawn'); });
   }
 
+
+  // ---- menu links stagger index ----
+  d.querySelectorAll('#site-nav li').forEach(function (li, i) { li.style.setProperty('--n', i); });
+
+  // ---- FAQ: animate height on open and close ----
+  d.querySelectorAll('.faq-item').forEach(function (it) {
+    var sum = it.querySelector('summary'), box = it.querySelector('.faq-a');
+    if (!sum || !box || reduce) return;
+    var run = null;
+    sum.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (run) run.cancel();
+      var opening = !it.open;
+      if (opening) {
+        d.querySelectorAll('.faq-item[open]').forEach(function (o) { if (o !== it) o.querySelector('summary').click(); });
+        it.open = true;
+        var h = box.offsetHeight;
+        run = box.animate([{ height: '0px' }, { height: h + 'px' }], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
+        run.onfinish = function () { run = null; };
+      } else {
+        var h0 = box.offsetHeight;
+        run = box.animate([{ height: h0 + 'px' }, { height: '0px' }], { duration: 380, easing: 'cubic-bezier(.65,0,.35,1)' });
+        run.onfinish = function () { it.open = false; run = null; };
+      }
+    });
+  });
+
+  // ---- eased smooth scroll for in-page links ----
+  if (!reduce) {
+    d.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      var u = new URL(a.href, location.href);
+      if (u.pathname !== location.pathname || !u.hash || u.hash === '#') return;
+      var t = d.getElementById(decodeURIComponent(u.hash.slice(1)));
+      if (!t) return;
+      e.preventDefault();
+      var off = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      var from = window.pageYOffset, to = Math.max(0, t.getBoundingClientRect().top + from - off);
+      var dur = Math.min(1400, 600 + Math.abs(to - from) * 0.25), t0 = null;
+      root.style.scrollBehavior = 'auto';
+      var step = function (now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 4);
+        window.scrollTo(0, from + (to - from) * k);
+        if (p < 1) window.requestAnimationFrame(step);
+        else { root.style.scrollBehavior = ''; history.pushState(null, '', u.hash); t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+      };
+      window.requestAnimationFrame(step);
+    });
+  }
 
   // ---- process ruler: marker follows the scroll, steps light up as it passes ----
   var scale = d.querySelector('[data-scale]');
