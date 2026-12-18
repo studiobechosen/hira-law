@@ -79,7 +79,7 @@
     var fit = function () {
       fmt.style.fontSize = '100px';
       var w = fmt.getBoundingClientRect().width;
-      if (w) fmt.style.fontSize = (100 * fmk.clientWidth / w) + 'px';
+      if (w) fmt.style.fontSize = (100 * fmk.clientWidth / (w - 14)) + 'px';
     };
     fit();
     window.addEventListener('resize', fit);

@@ -1,4 +1,8 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { icon } from '../partials/icons.js';
+const imgDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'public', 'img');
 import { swoosh, media, arrow } from '../partials/bits.js';
 
 const topicOptions = [
@@ -101,7 +105,7 @@ export default function home({ site, copy, esc, T }) {
   const options = topicOptions.map(([v, l]) => `<option value="${v}">${esc(l)}${site.concept_notes && unconfirmedTopics.includes(v) ? ' (concept: Arslan to confirm)' : ''}</option>`).join('');
   const e = c.enquiry;
   const portraitFile = c.about.portrait && c.about.portrait.src ? c.about.portrait.src.replace(/^\/img\//, '') : 'about-portrait.webp';
-  const hasPortrait = false;
+  const hasPortrait = fs.existsSync(path.join(imgDir, portraitFile));
 
   const body = `
 <section class="hero" aria-labelledby="hero-h">
@@ -247,9 +251,9 @@ export default function home({ site, copy, esc, T }) {
     <div class="who">
       <div class="who-media reveal">
         <!-- IMAGE SLOT: replace with Arslan's own photo (4:5) when supplied. Never a stock or AI face. -->
-        ${M(hasPortrait ? portraitFile : 'service-skilled-worker.webp', { w: 1200, h: 900, ratio: '1/1', cls: 'media--zoom' })}
+        ${hasPortrait ? M(portraitFile, { w: 1000, h: 1250, ratio: '4/5', alt: 'Portrait of your solicitor, Arslan Shabbir' }) : M('service-skilled-worker.webp', { w: 1200, h: 900, ratio: '1/1', cls: 'media--zoom' })}
         <div class="who-card"><p class="who-card-h">Your solicitor</p><p class="who-name">${esc(site.solicitor)}</p><p class="who-role">Director, ${esc(site.brand)}</p></div>
-        ${site.concept_notes ? '<p class="who-tag"><span class="concept-tag">Concept: Arslan\'s own photo goes here</span></p>' : ''}
+        ${site.concept_notes && !hasPortrait ? '<p class="who-tag"><span class="concept-tag">Concept: Arslan\'s own photo goes here</span></p>' : ''}
       </div>
       <div class="who-text">
         ${pill('Your solicitor')}

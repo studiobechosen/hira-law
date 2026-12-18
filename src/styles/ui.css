@@ -413,7 +413,7 @@ html.no-js .site-nav{width:100%}
 @media (min-width:900px){.footer-compliance{grid-template-columns:auto auto auto auto;justify-content:space-between;gap:10px 32px}}
 .footer-bottom{font-size:.9375rem}
 .footer-mark{max-width:none;margin:28px 0 0;line-height:0;text-align:left;user-select:none;pointer-events:none;overflow:hidden}
-.footer-mark-t{display:inline-block;white-space:nowrap;font:500 17vw/.8 var(--font-head);letter-spacing:-.05em;color:#E7DBB6;transform:translateX(-.02em);padding-bottom:.02em}
+.footer-mark-t{display:inline-block;white-space:nowrap;font:500 17vw/.9 var(--font-head);letter-spacing:-.05em;color:#E7DBB6;transform:translateX(-.06em);padding-right:.08em}
 
 /* mobile fit */
 @media (max-width:480px){
@@ -432,3 +432,10 @@ html.no-js .site-nav{width:100%}
 
 .hero h1 .hl{display:block}
 @media (min-width:900px){.hero h1{max-width:none}.hero h1 .hl-1,.hero h1 .hl-2{display:inline-block;white-space:nowrap}}
+.footer-mark-t::before{content:"Hira Law"}
+@media (max-width:640px){
+  .who-card{right:10px;bottom:10px;max-width:210px;padding:12px 14px;border-radius:10px}
+  .who-name{font-size:1.375rem;margin-top:4px}
+  .who-role{font-size:.8125rem;margin-top:2px}
+  .who-card-h{font-size:.6875rem}
+}

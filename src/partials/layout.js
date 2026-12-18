@@ -81,7 +81,7 @@ export function footer({ site, esc }) {
       <p>&copy; ${new Date().getFullYear()} ${esc(site.firm_name)}</p>
       <p><a href="${esc(site.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(site.credit.text)}<span class="vh"> (opens in new tab)</span></a></p>
     </div>
-    <p class="footer-mark" aria-hidden="true"><span class="footer-mark-t">Hira Law</span></p>
+    <p class="footer-mark" aria-hidden="true"><span class="footer-mark-t"></span></p>
   </div>
 </footer>`;
 }
