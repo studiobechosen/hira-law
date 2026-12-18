@@ -1,0 +1,3 @@
+{ "h1": "Complaints procedure", "intro": "If you are unhappy with our service, please tell us first. We will explain how we handle complaints, and your right to go to the Legal Ombudsman if we cannot put things right.",
+  "items": ["Our written complaints procedure and who handles complaints", "Time limits for complaining to the Legal Ombudsman (wording to follow SRA guidance)", "How to contact the Solicitors Regulation Authority about conduct concerns"],
+  "links": [{ "label": "Legal Ombudsman", "href": "https://www.legalombudsman.org.uk/" }, { "label": "Solicitors Regulation Authority", "href": "https://www.sra.org.uk/" }] }

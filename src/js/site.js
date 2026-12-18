@@ -1,0 +1,127 @@
+// Hira Law: small vanilla JS. Progressive enhancement only; the page reads fine without it.
+(function () {
+  var d = document, root = d.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- mobile menu ----
+  var btn = d.querySelector('.menu-btn'), nav = d.getElementById('site-nav');
+  if (btn && nav) {
+    var wide = window.matchMedia('(min-width: 960px)');
+    var setOpen = function (open, returnFocus) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      nav.classList.toggle('is-open', open);
+      if (!open && returnFocus) btn.focus();
+    };
+    btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') setOpen(false, true);
+    });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    d.addEventListener('click', function (e) {
+      if (btn.getAttribute('aria-expanded') === 'true' && !e.target.closest('.site-header')) setOpen(false);
+    });
+    var onWide = function () { if (wide.matches) setOpen(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide);
+  }
+
+  // ---- reveal on scroll and swoosh draw (once) ----
+  d.querySelectorAll('.reveal-group').forEach(function (g) { Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--i', i % 4); }); });
+  var targets = d.querySelectorAll('.reveal, .reveal-group');
+  var swooshes = d.querySelectorAll('.swoosh:not(.swoosh--static)');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+    targets.forEach(function (t) { io.observe(t); });
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-drawn'); so.unobserve(en.target); }
+      });
+    }, { threshold: 0.3 });
+    swooshes.forEach(function (s) { so.observe(s); });
+  } else {
+    targets.forEach(function (t) { t.classList.add('is-in'); });
+    swooshes.forEach(function (s) { s.classList.add('is-drawn'); });
+  }
+
+  // ---- situation cards preselect the topic in the form ----
+  var topic = d.getElementById('f-topic');
+  d.querySelectorAll('[data-topic]').forEach(function (a) {
+    a.addEventListener('click', function () { if (topic) topic.value = a.getAttribute('data-topic'); });
+  });
+
+  // ---- enquiry form (concept: validates, sends nothing, goes to /thank-you/) ----
+  var form = d.getElementById('enquiry-form');
+  if (form) {
+    var summary = d.getElementById('error-summary');
+    var submit = d.getElementById('submit-btn');
+    var alertIcon = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>';
+    var clear = function () {
+      form.querySelectorAll('.err').forEach(function (n) { n.remove(); });
+      form.querySelectorAll('.has-error').forEach(function (n) { n.classList.remove('has-error'); });
+      form.querySelectorAll('[aria-invalid]').forEach(function (n) { n.removeAttribute('aria-invalid'); });
+    };
+    var message = function (el) {
+      if (el.type === 'checkbox') return el.checked ? '' : el.getAttribute('data-error');
+      var v = el.value.trim();
+      if (el.required && !v) return el.getAttribute('data-error');
+      if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return el.getAttribute('data-error-type') || el.getAttribute('data-error');
+      return '';
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clear();
+      var errors = [];
+      form.querySelectorAll('input, select, textarea').forEach(function (el) {
+        if (el.name === 'website') return;
+        var m = message(el);
+        if (!m) return;
+        errors.push({ el: el, m: m });
+        var field = el.closest('.field');
+        field.classList.add('has-error');
+        el.setAttribute('aria-invalid', 'true');
+        var p = d.createElement('p');
+        p.className = 'err'; p.id = el.id + '-err';
+        p.innerHTML = alertIcon + '<span></span>';
+        p.lastChild.textContent = m;
+        var ref = field.querySelector('.help:last-of-type') || el;
+        (el.type === 'checkbox' ? field : field).appendChild(p);
+        var ids = (el.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+        if (ids.indexOf(p.id) < 0) ids.push(p.id);
+        el.setAttribute('aria-describedby', ids.join(' '));
+      });
+      var list = summary.querySelector('ul');
+      list.innerHTML = '';
+      if (errors.length) {
+        errors.forEach(function (x) {
+          var li = d.createElement('li'), a = d.createElement('a');
+          a.href = '#' + x.el.id; a.textContent = x.m;
+          a.addEventListener('click', function (ev) { ev.preventDefault(); x.el.focus(); });
+          li.appendChild(a); list.appendChild(li);
+        });
+        summary.hidden = false;
+        summary.focus();
+        summary.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        return;
+      }
+      summary.hidden = true;
+      submit.disabled = true;
+      submit.textContent = 'Sending your message...';
+      // Honeypot filled: behave the same but do nothing. Concept: nothing is ever sent anywhere.
+      window.setTimeout(function () { window.location.assign('/thank-you/'); }, 700);
+    });
+    // Clear a field's error as soon as it is corrected
+    form.addEventListener('input', function (e) {
+      var f = e.target.closest('.field');
+      if (f && f.classList.contains('has-error') && !message(e.target)) {
+        f.classList.remove('has-error'); e.target.removeAttribute('aria-invalid');
+        var er = f.querySelector('.err'); if (er) er.remove();
+      }
+    });
+    // Keep the sticky bar out of the way while typing (small screens)
+    form.addEventListener('focusin', function (e) { if (e.target.matches('input, select, textarea')) d.body.classList.add('bar-hidden'); });
+    form.addEventListener('focusout', function () { d.body.classList.remove('bar-hidden'); });
+  }
+})();

@@ -1,0 +1,43 @@
+{
+  "_help": "One place for firm facts. An empty string hides the matching UI (call button, WhatsApp button, email, address block, We-speak strip, reply-time wording). Nothing here is invented: empty means 'not confirmed by Arslan yet'.",
+  "brand": "Hira Law",
+  "firm_name": "Hira Law Ltd",
+  "sra_number": "8017819",
+  "sra_register_url": "https://www.sra.org.uk/consumers/register/organisation/?sraNumber=8017819",
+  "company_number": "17513528",
+  "concept_notes": true,
+  "registered_in": "England and Wales",
+  "regulated_since": "November 2026",
+  "solicitor": "Arslan Shabbir",
+  "locality": "Stourbridge, West Midlands",
+  "site_url": "https://hiralaw.vercel.app",
+  "indexable": false,
+  "cta_label": "Talk to us",
+  "bar_label": "Enquire",
+  "form_submit_label": "Send my enquiry",
+  "phone": "",
+  "whatsapp": "",
+  "email": "",
+  "address": "",
+  "opening_hours": "",
+  "languages": [],
+  "response_time": "",
+  "update_interval": "",
+  "first_conversation": "",
+  "secure_upload": "",
+  "vat_number": "",
+  "pi_insurer": "",
+  "legal_ombudsman_url": "https://www.legalombudsman.org.uk/",
+  "sra_badge_html": "",
+  "credit": {
+    "text": "Website design with love by Hassan Manzoor",
+    "url": "https://www.linkedin.com/in/hassanmanzoorbhatti/"
+  },
+  "nav": [
+    { "label": "Services", "href": "/#situations" },
+    { "label": "Fees", "href": "/#fees" },
+    { "label": "About", "href": "/#about" },
+    { "label": "FAQ", "href": "/#faq" },
+    { "label": "Contact", "href": "/#enquiry" }
+  ]
+}

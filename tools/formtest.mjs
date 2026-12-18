@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'], headless: 'new' });
+const p = await b.newPage(); await p.setViewport({ width: 375, height: 812, deviceScaleFactor: 2, isMobile: true });
+await p.goto('http://localhost:4173/', { waitUntil: 'networkidle0' });
+await p.evaluate(() => document.documentElement.style.scrollBehavior = 'auto');
+await p.click('#submit-btn');
+await new Promise(r => setTimeout(r, 600));
+console.log('errors:', await p.$$eval('.err', n => n.length), 'focus:', await p.evaluate(() => document.activeElement.id));
+await p.screenshot({ path: 'screenshots/form-errors-mobile-375.png' });
+await p.type('#f-name', 'Test'); await p.type('#f-email', 'a@b.co'); await p.select('#f-topic', 'unsure'); await p.type('#f-msg', 'Hello'); await p.click('#f-consent');
+await Promise.all([p.waitForNavigation(), p.click('#submit-btn')]);
+console.log('after submit url:', p.url());
+await b.close();

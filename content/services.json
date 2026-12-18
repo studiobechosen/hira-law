@@ -1,0 +1,13 @@
+{
+  "_help": "Service pages are switched on here. All false for the concept. A disabled service disappears from nav, hub, cards, related blocks and sitemap. Situation cards link to Contact until a service page is enabled.",
+  "partner_spouse": false,
+  "family": false,
+  "skilled_worker": false,
+  "student_graduate": false,
+  "visitor": false,
+  "ilr": false,
+  "citizenship": false,
+  "refusals_appeals": false,
+  "asylum": false,
+  "sponsor_licences": false
+}

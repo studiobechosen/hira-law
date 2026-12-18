@@ -1,0 +1,105 @@
+{
+  "title": "Hira Law | Immigration solicitors, Stourbridge, West Midlands",
+  "description": "Hira Law is a new, SRA-regulated firm of immigration solicitors in Stourbridge. Plain English, clear prices and no promises we cannot keep.",
+  "hero": {
+    "eyebrow": "Immigration solicitors, Stourbridge, West Midlands",
+    "h1": "A regulated solicitor. Clear prices. Straight answers.",
+    "sub": "Hira Law is a new firm. We are authorised and regulated by the Solicitors Regulation Authority. We explain your options in plain English, tell you what it costs before we start, and never promise a result we cannot control.",
+    "cta2_label": "See our fees",
+    "cta2_href": "/#fees",
+    "no_obligation": "No obligation. Sending an enquiry does not make us your solicitor yet.",
+    "strip_regulator": "Authorised and regulated by the Solicitors Regulation Authority",
+    "image": { "src": "", "alt": "", "width": 1200, "height": 900, "note": "Hero atmosphere image slot, 4:3, 1200x900 WebP, decorative (alt empty). See image_prompts.md slot 1." }
+  },
+  "worry": {
+    "h2": "We know this is a worrying time.",
+    "body": "An immigration application can feel like a lot at once. There are forms, evidence lists, dates and fees. One mistake can feel like it will cost you months. Many people feel the same way when they first contact us. You do not need to have everything worked out. Start by telling us what is happening."
+  },
+  "situations": {
+    "h2": "Where are you right now?",
+    "link_label": "Tell us what is happening",
+    "cards": [
+      { "icon": "i-people", "title": "I want my partner or family to join me in the UK.", "text": "We explain the route, the evidence and the costs.", "topic": "family", "confirmed": false },
+      { "icon": "i-calendar", "title": "My visa is ending soon.", "text": "Tell us your end date. We will look at your options for extending or settling.", "topic": "ending", "confirmed": false },
+      { "icon": "i-letter", "title": "My application was refused.", "text": "Time limits can be short. Bring your letter and we will read it with you.", "topic": "refused", "confirmed": false },
+      { "icon": "i-globe", "title": "I am helping someone abroad.", "text": "You can enquire for a family member. We explain who we can act for and how consent works.", "topic": "abroad", "confirmed": false },
+      { "icon": "i-compass", "title": "I am not sure.", "text": "That is fine. Send us a few lines and we will point you in the right direction.", "topic": "unsure", "confirmed": true }
+    ]
+  },
+  "promise": {
+    "h2": "What we can and cannot promise.",
+    "cannot_h": "We cannot promise",
+    "cannot": [
+      "The Home Office makes the decision, not us.",
+      "No honest solicitor can promise a result.",
+      "We cannot promise how long a decision will take."
+    ],
+    "do_h": "We do promise",
+    "do": [
+      "To tell you plainly what we see in your case, including weak points.",
+      "To tell you our fee in writing before we start.",
+      "To reply to you {{reply}}.",
+      "To keep you updated and to explain things in plain English."
+    ]
+  },
+  "fees": {
+    "h2": "What it costs, in plain words.",
+    "body": "You will pay two kinds of cost. Our fee, and government fees that we do not control. We tell you both before you decide.",
+    "tiles": [
+      { "h": "Our fee", "text": "We give you a written quote after our first conversation. Nothing starts until you agree." },
+      { "h": "Government fees", "text": "Set by the Home Office and can change. We list them for you and link to gov.uk.", "link_label": "Visas and immigration on gov.uk", "link_href": "https://www.gov.uk/browse/visas-immigration" },
+      { "h": "Extras", "text": "Things like translations, interpreters or the healthcare surcharge, if they apply. We tell you early." },
+      { "h": "Fee table: to be added", "text": "[Our fees for each service, what is included, VAT and who does the work. To be added with Arslan's figures before launch.]" }
+    ]
+  },
+  "process": {
+    "h2": "How we work.",
+    "steps": [
+      { "h": "Tell us what is happening.", "text": "Send the form or message us. A real person reads it and replies {{reply}}." },
+      { "h": "A clear first conversation.", "text": "We listen, ask about your dates and documents, and tell you honestly what we see. You do not have to hire us." },
+      { "h": "A written plan and price.", "text": "If you want our help, we send you what we will do, how long our part may take, and what it costs, in writing. Nothing starts until you say yes." },
+      { "h": "We prepare, you stay informed.", "text": "We check your documents, prepare and submit your application, and update you {{update}} while your matter is active. You always know what comes next and who to ask." }
+    ]
+  },
+  "care": {
+    "h2": "Our client-care promise.",
+    "points": [
+      "We will reply to every enquiry {{reply}}.",
+      "We will tell you our fee in writing before we start, and explain what is and is not included. We will not add costs without asking you first.",
+      "We will explain things in plain English and tell you honestly if your case is difficult. We cannot promise any result.",
+      "We will keep you updated, and tell you when you will next hear from us, {{update}} while your matter is active.",
+      "We will handle your documents and details with care. If you are unhappy, we will tell you how to complain, including your right to go to the Legal Ombudsman."
+    ]
+  },
+  "about": {
+    "h2": "Your solicitor is Arslan Shabbir.",
+    "body1": "Arslan Shabbir is the director of Hira Law. You can check his details and the firm's on the Solicitors Regulation Authority register.",
+    "body2": "When you contact Hira Law, you are dealing with a named person, not a call centre.",
+    "register_label": "Check us on the SRA register",
+    "new_h": "We are a new firm. Here is what that means.",
+    "new_body": "Hira Law became an SRA-regulated firm in {{since}}. We do not have years of case history, and we will not pretend we do. What you get is a solicitor who is accountable to the SRA, who is looking at your case personally, and who tells you the cost and the risks plainly. You can check our regulation yourself on the SRA register.",
+    "portrait": { "src": "", "alt": "", "width": 800, "height": 1000, "note": "Portrait slot 4:5, 800x1000. Real photo of Arslan only, with his permission. Never a stock or AI face." }
+  },
+  "faq": {
+    "h2": "Questions people ask us.",
+    "items": [
+      { "q": "Do I have to hire you after the first conversation?", "a": "No. You decide after you have heard our view and our fee." },
+      { "q": "What if my case is difficult?", "a": "We will tell you honestly. Difficult does not always mean there is no route. It means the evidence needs care." },
+      { "q": "Can you guarantee my visa will be approved?", "a": "No. No honest solicitor can. The Home Office decides. We prepare your application carefully and tell you honestly what we see." },
+      { "q": "Who do I complain to if something goes wrong?", "a": "Tell us first. If we cannot put it right, you can go to the Legal Ombudsman. See our complaints procedure.", "link_label": "Our complaints procedure", "link_href": "/complaints/" }
+    ]
+  },
+  "privacy": {
+    "h2": "Your details are kept private.",
+    "body": "We use your details only to reply to your enquiry and to carry out your instructions. Please do not send passport copies by WhatsApp or ordinary email. We will send you a secure way to share documents.",
+    "link_label": "Read our privacy notice"
+  },
+  "enquiry": {
+    "h2": "Tell us what is happening. We will take it from there.",
+    "body": "A few lines are enough. {{replyCap}}Sending this does not make us your solicitor yet, and there is no obligation.",
+    "deadline_line": "Have a visa end date or a decision letter date coming up? Please put it in the form.",
+    "consent": "We will use your details only to reply to your enquiry. Sending this form does not make us your solicitor yet.",
+    "beside_button": "No obligation. Your details are kept private.",
+    "concept_note": "Concept preview: this form checks your answers but does not send anything yet."
+  }
+}

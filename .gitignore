@@ -1,0 +1,12 @@
+node_modules
+dist
+.env*
+.vercel
+*.log
+
+# internal working files, not for the public repo
+screenshots/
+qa_screenshots/
+qa_screenshots2/
+images_pack/
+QA_REPORT*.md

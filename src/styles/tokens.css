@@ -1,0 +1,26 @@
+/* Design tokens: every value comes from plan/design_system.json */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+/* Metric-matched fallbacks to limit layout shift while fonts load */
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Helvetica");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.5%;line-gap-override:0%}
+@font-face{font-family:"Cormorant Fallback";src:local("Georgia"),local("Times New Roman");size-adjust:90%;ascent-override:98%;descent-override:30%;line-gap-override:0%}
+
+:root{
+  --gold:#9E7102;--gold-deep:#7A5900;--gold-light:#C9971C;--gold-tint:#F1E6C8;--charcoal:#303030;
+  --ink:#1F2022;--muted:#5A5A5E;--line:rgba(31,32,34,.14);--ivory:#FAF7F0;--stone:#EFEADF;--white:#FFFFFF;--night:#171819;
+  --error:#B3261E;--success:#2F6B4F;--navy:#1B3A4B;--field-border:#767679;
+  --font-head:"Cormorant Garamond","Cormorant Fallback",Georgia,"Times New Roman",serif;
+  --font-body:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fs-body:1.0625rem;--fs-lg:1.1875rem;--fs-small:.9375rem;
+  --fs-h1:clamp(2.5rem,1.6rem + 3.6vw,4.75rem);--fs-h2:clamp(2.1rem,1.4rem + 2.2vw,3.5rem);--fs-h3:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);
+  --lh-body:1.65;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --section-y:64px;--section-y-hero:72px;--block-gap:48px;--gutter:20px;--container:1320px;--prose:720px;
+  --r-input:2px;--r-btn:2px;--r-card:4px;
+  --ease-out:cubic-bezier(.22,.61,.36,1);--ease:cubic-bezier(.22,.61,.36,1);
+  --t-micro:200ms;--t-base:300ms;--t-reveal:700ms;--t-swoosh:1400ms;
+  --header-h:60px;--bar-h:60px;
+  --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (min-width:768px){:root{--fs-body:1.125rem;--fs-lg:1.25rem;--section-y:90px;--section-y-hero:120px;--block-gap:80px;--gutter:40px;--header-h:72px}}
