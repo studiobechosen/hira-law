@@ -49,7 +49,7 @@ function emit(name, content, ext) {
   fs.writeFileSync(path.join(dist, 'assets', file), content);
   return `/assets/${file}`;
 }
-const cssFiles = ['tokens', 'base', 'components', 'sections'].map((f) => read(`src/styles/${f}.css`)).join('\n');
+const cssFiles = ['tokens', 'base', 'components', 'sections', 'ui'].map((f) => read(`src/styles/${f}.css`)).join('\n');
 const assets = {
   css: emit('site', minCss(cssFiles), 'css'),
   js: emit('site', read('src/js/site.js').replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n'), 'js'),

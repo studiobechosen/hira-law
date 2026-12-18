@@ -5,14 +5,17 @@ const waLink = (n) => `https://wa.me/${String(n).replace(/\D/g, '')}`;
 export function header({ site, esc }) {
   const nav = site.nav.map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join('');
   const phone = site.phone ? `<a class="header-phone" href="tel:${esc(site.phone.replace(/\s/g, ''))}">${icon('i-phone')}<span>${esc(site.phone)}</span></a>` : '';
+  const dot = '<span class="btn-dot" aria-hidden="true"></span>';
   return `<header class="site-header" id="top">
-  <div class="container header-inner">
-    <a class="brand" href="/" aria-label="${esc(site.brand)}, home"><img src="/img/logo-480.webp" srcset="/img/logo-480.webp 480w, /img/logo-960.webp 960w" sizes="(min-width:768px) 223px, 186px" width="480" height="103" alt="${esc(site.brand)}" fetchpriority="high"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">${icon('i-menu', 'menu-open')}${icon('i-close', 'menu-close')}<span class="menu-label">Menu</span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul>${nav}<li class="nav-cta"><a class="btn btn--primary" href="/#enquiry">${esc(site.cta_label)}${icon('i-arrow')}</a></li></ul>
-    </nav>
-    <div class="header-actions">${phone}<a class="btn btn--primary btn--sm" href="/#enquiry">${esc(site.cta_label)}${icon('i-arrow')}</a></div>
+  <div class="container">
+    <div class="nav-card">
+      <a class="brand" href="/" aria-label="${esc(site.brand)}, home"><img src="/img/logo-480.webp" srcset="/img/logo-480.webp 480w, /img/logo-960.webp 960w" sizes="(min-width:768px) 168px, 140px" width="480" height="103" alt="${esc(site.brand)}" fetchpriority="high"></a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>${nav}<li class="nav-cta"><a class="btn btn--dark" href="/#enquiry">${esc(site.cta_label)}${dot}</a></li></ul>
+      </nav>
+      <div class="header-actions">${phone}<a class="btn btn--dark btn--sm" href="/#enquiry">${esc(site.cta_label)}${dot}</a></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">${icon('i-menu', 'menu-open')}${icon('i-close', 'menu-close')}<span class="vh">Menu</span></button>
+    </div>
   </div>
 </header>`;
 }
@@ -37,12 +40,19 @@ export function footer({ site, esc }) {
   contact.push(`<li><a href="/#enquiry">Send an enquiry</a></li>`);
   const vat = site.vat_number ? `<p>VAT number: ${esc(site.vat_number)}</p>` : '';
   const pi = site.pi_insurer ? `<p>${esc(site.pi_insurer)}</p>` : '';
+  const dot = '<span class="btn-dot" aria-hidden="true"></span>';
+  const explore = site.nav.map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join('');
   return `<footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
+    <div class="footer-top">
       <div class="footer-brand">
-        <a class="logo-plate" href="/" aria-label="${esc(site.brand)}, home"><img src="/img/logo-960.webp" width="960" height="206" loading="lazy" alt="${esc(site.brand)}"></a>
-        <p>Immigration solicitors, ${esc(site.locality)}.</p>
+        <a class="footer-logo" href="/" aria-label="${esc(site.brand)}, home"><img src="/img/logo-960.webp" width="960" height="206" loading="lazy" alt="${esc(site.brand)}"></a>
+        <p class="footer-statement">Immigration solicitors in ${esc(site.locality)}, authorised and regulated by the Solicitors Regulation Authority.</p>
+        <p><a class="btn btn--dark" href="/#enquiry">${esc(site.cta_label)}${dot}</a></p>
+      </div>
+      <div>
+        <h2 class="footer-h">Explore</h2>
+        <ul class="footer-links">${explore}</ul>
       </div>
       <div>
         <h2 class="footer-h">Firm information</h2>
@@ -72,6 +82,7 @@ export function footer({ site, esc }) {
       <p><a href="${esc(site.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(site.credit.text)}<span class="vh"> (opens in new tab)</span></a></p>
     </div>
   </div>
+  <p class="footer-mark" aria-hidden="true"></p>
 </footer>`;
 }
 
@@ -107,7 +118,7 @@ export function layout(ctx) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/albert-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets.css}">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head>

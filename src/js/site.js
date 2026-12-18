@@ -46,6 +46,39 @@
     swooshes.forEach(function (s) { s.classList.add('is-drawn'); });
   }
 
+
+  // ---- process ruler: marker follows the scroll, steps light up as it passes ----
+  var scale = d.querySelector('[data-scale]');
+  if (scale && !reduce) {
+    var mark = scale.querySelector('.scale-mark'), steps = scale.querySelectorAll('.scale-step'), n = steps.length, tick = false;
+    var upd = function () {
+      tick = false;
+      var r = scale.getBoundingClientRect(), vh = window.innerHeight;
+      var p = (vh * 0.8 - r.top) / (vh * 0.2 + r.height);
+      p = Math.max(0, Math.min(1, p));
+      mark.style.left = (p * 100) + '%';
+      steps.forEach(function (s, i) { s.classList.toggle('is-on', p >= i / (n - 1) - 0.04); });
+    };
+    var req = function () { if (!tick) { tick = true; window.requestAnimationFrame(upd); } };
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    upd();
+  }
+
+  // ---- client-care tabs follow the stacked cards ----
+  var ctabs = d.querySelectorAll('.ctab'), ccards = d.querySelectorAll('.ccard');
+  if (ctabs.length && ccards.length) {
+    var tick2 = false;
+    var act = function () {
+      tick2 = false;
+      var cut = window.innerHeight * 0.5, idx = 0;
+      ccards.forEach(function (c, i) { if (c.getBoundingClientRect().top <= cut) idx = i; });
+      ctabs.forEach(function (t, i) { t.classList.toggle('is-active', i === idx); });
+    };
+    window.addEventListener('scroll', function () { if (!tick2) { tick2 = true; window.requestAnimationFrame(act); } }, { passive: true });
+    act();
+  }
+
   // ---- situation cards preselect the topic in the form ----
   var topic = d.getElementById('f-topic');
   d.querySelectorAll('[data-topic]').forEach(function (a) {
