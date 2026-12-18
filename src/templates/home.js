@@ -42,14 +42,14 @@ export default function home({ site, copy, esc, T }) {
       <span class="svc-more" aria-hidden="true">${esc(c.situations.link_label)}${dot()}</span>
     </li>`).join('');
 
-  // promise bento
+  // promise: what we do (numbered list) and what we cannot (dark card)
   const cannot = c.promise.cannot.map((t) => `<li>${icon('i-x')}<span>${esc(T(t))}</span></li>`).join('');
   const doLabels = ['Plain advice', 'Fee in writing', 'Replies', 'Kept informed'];
-  const doCards = c.promise.do.map((t, i) => `<li class="bcard">
-      <div class="bcard-top"><span class="label">(${esc(doLabels[i] || 'We do promise')})</span><span class="knob" aria-hidden="true"></span></div>
-      <p class="bcard-text">${esc(T(t))}</p>
-      <div class="bcard-foot"><span class="label">(${esc(c.promise.do_h)})</span><span class="label">${fm(i + 1)}</span></div>
-    </li>`).join('');
+  const doRows = c.promise.do.map((t, i) => `<li>
+        <span class="do-n" aria-hidden="true">${fm(i + 1)}</span>
+        <div><p class="do-k">${esc(doLabels[i] || '')}</p><p class="do-t">${esc(T(t))}</p></div>
+        <span class="do-ok" aria-hidden="true">${icon('i-check')}</span>
+      </li>`).join('');
 
   // fees
   const feeCardMeta = [
@@ -109,11 +109,11 @@ export default function home({ site, copy, esc, T }) {
     <div class="hero-wrap">
       <div class="hero-card">
         <!-- IMAGE: public/img/home-hero.webp, decorative (empty alt) -->
-        <div class="hero-bg" aria-hidden="true">${M('home-hero.webp', { w: 1920, h: 1080, ratio: 'auto', eager: true })}</div>
+        <div class="hero-bg" aria-hidden="true">${M('home-hero.webp', { mobile: 'home-hero-m.webp', w: 1920, h: 1080, ratio: 'auto', eager: true })}</div>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-content">
           ${pill(esc(h.eyebrow), 'pill--ghost')}
-          <h1 id="hero-h">${esc(h.h1)}</h1>
+          <h1 id="hero-h">${h.h1.split(/(?<=[.!?])\s+/).map((t, i) => `<span class="hl hl-${i}">${esc(t)}</span>`).join(' ')}</h1>
           <div class="btn-row">
             <a class="btn btn--white" href="/#enquiry">${esc(site.cta_label)}${dot()}</a>
             <a class="btn btn--glass" href="${esc(h.cta2_href)}">${esc(h.cta2_label)}${dot()}</a>
@@ -175,21 +175,25 @@ export default function home({ site, copy, esc, T }) {
 
 <section class="section section--tight" id="promise" aria-labelledby="promise-h">
   <div class="container">
-    <div class="bento-panel">
-      ${pill('Our promise')}
-      <ul class="bento">
-        <li class="bcard bcard--head reveal">
-          <h2 id="promise-h">${esc(c.promise.h2)}</h2>
-          <div class="bcard-thumb">${M('service-student.webp', { w: 1200, h: 900, ratio: '4/5', cls: 'media--zoom' })}</div>
-          <p class="label bcard-note">(Three things we cannot promise. Four we do.)</p>
-        </li>
-        <li class="bcard bcard--dark bcard--cannot reveal">
-          <div class="bcard-top"><span class="label">(${esc(c.promise.cannot_h)})</span><span class="knob" aria-hidden="true"></span></div>
+    <div class="sec-head reveal">
+      <div>
+        ${pill('Our promise')}
+        <h2 id="promise-h">${esc(c.promise.h2)}</h2>
+      </div>
+      <div class="sec-head-aside"><p class="body-lg">Three things we cannot promise. Four we do.</p></div>
+    </div>
+    <div class="prom">
+      <div class="pcard pcard--do reveal">
+        <div class="pcard-top"><span class="label">(${esc(c.promise.do_h)})</span><span class="pcard-count">04</span></div>
+        <ol class="do-list">${doRows}</ol>
+      </div>
+      <div class="prom-side">
+        <div class="prom-img reveal">${M('service-student.webp', { w: 1200, h: 900, ratio: '16/10', cls: 'media--zoom' })}</div>
+        <div class="pcard pcard--dark reveal">
+          <div class="pcard-top"><span class="label">(${esc(c.promise.cannot_h)})</span><span class="pcard-count">03</span></div>
           <ul class="cannot-list">${cannot}</ul>
-          <div class="bcard-foot"><span class="label">(Hira Law)</span><span class="label">00</span></div>
-        </li>
-        ${doCards}
-      </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>

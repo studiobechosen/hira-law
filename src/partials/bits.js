@@ -10,10 +10,10 @@ export const swoosh = (cls = '') => `<svg class="swoosh ${cls}" viewBox="0 0 400
 
 // Image slot. Always renders an intentional warm panel (stone gradient, paper texture, static swoosh).
 // If public/img/<file> exists at build time, the real image sits on top. Drop files in, rebuild, done.
-export function media({ file, w = 1920, h = 1080, ratio = '4/3', cls = '', eager = false, alt = '', extra = '' }) {
+export function media({ file, mobile = '', w = 1920, h = 1080, ratio = '4/3', cls = '', eager = false, alt = '', extra = '' }) {
   const has = file && fs.existsSync(path.join(imgDir, file));
   const img = has
-    ? `<picture><img src="/img/${file}" width="${w}" height="${h}" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></picture>`
+    ? `<picture>${mobile && fs.existsSync(path.join(imgDir, mobile)) ? `<source media="(max-width:767px)" srcset="/img/${mobile}">` : ''}<img src="/img/${file}" width="${w}" height="${h}" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></picture>`
     : '';
   return `<div class="media ${cls}" style="--ratio:${ratio}" data-slot="${file || ''}"><div class="media-ph" aria-hidden="true">${swoosh('swoosh--static')}</div>${img}${extra}</div>`;
 }

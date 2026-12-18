@@ -73,6 +73,19 @@
   }
 
 
+  // ---- footer wordmark fills the container edge to edge ----
+  var fmk = d.querySelector('.footer-mark'), fmt = d.querySelector('.footer-mark-t');
+  if (fmk && fmt) {
+    var fit = function () {
+      fmt.style.fontSize = '100px';
+      var w = fmt.getBoundingClientRect().width;
+      if (w) fmt.style.fontSize = (100 * fmk.clientWidth / w) + 'px';
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
+  }
+
   // ---- menu links stagger index ----
   d.querySelectorAll('#site-nav li').forEach(function (li, i) { li.style.setProperty('--n', i); });
 
