@@ -120,7 +120,7 @@ html.no-js .site-nav{width:100%}
 
 /* ---------- services ---------- */
 .svc-grid{display:grid;gap:14px}
-.svc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:26px;background:#fff;border:1px solid rgba(31,32,34,.06);border-radius:var(--r-card);box-shadow:0 1px 2px rgba(31,32,34,.04),0 12px 28px -16px rgba(31,32,34,.14);transition:transform var(--t-base) var(--ease-out),box-shadow var(--t-base) var(--ease-out)}
+.svc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:26px;background:var(--card,#fff);border:1px solid rgba(31,32,34,.06);border-radius:var(--r-card);box-shadow:0 1px 2px rgba(31,32,34,.04),0 12px 28px -16px rgba(31,32,34,.14);transition:transform var(--t-base) var(--ease-out),box-shadow var(--t-base) var(--ease-out)}
 .svc:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(31,32,34,.05),0 22px 40px -18px rgba(31,32,34,.22)}
 .svc:has(a:focus-visible){outline:3px solid var(--navy);outline-offset:4px}
 .svc-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:10px;background:var(--stone);color:var(--ink);margin-bottom:6px}
@@ -145,7 +145,7 @@ html.no-js .site-nav{width:100%}
 /* ---------- promise: numbered "do" list + image + dark "cannot" card ---------- */
 .prom{display:grid;gap:14px}
 .prom-side{display:grid;gap:14px;align-content:start}
-.pcard{padding:22px;background:#fff;border:1px solid rgba(36,29,16,.06);border-radius:var(--r-card);box-shadow:0 1px 2px rgba(36,29,16,.04),0 12px 28px -18px rgba(36,29,16,.16)}
+.pcard{padding:22px;background:var(--card,#fff);border:1px solid rgba(36,29,16,.06);border-radius:var(--r-card);box-shadow:0 1px 2px rgba(36,29,16,.04),0 12px 28px -18px rgba(36,29,16,.16)}
 .pcard-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .pcard-count{font:500 .75rem/1 var(--font-body);letter-spacing:.06em;color:var(--muted)}
 .do-list li{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -171,7 +171,7 @@ html.no-js .site-nav{width:100%}
 
 /* ---------- fees ---------- */
 .fee-grid{display:grid;gap:14px}
-.fcard{display:flex;flex-direction:column;gap:16px;min-height:360px;padding:30px;background:#fff;border:1px solid rgba(31,32,34,.06);border-radius:var(--r-card)}
+.fcard{display:flex;flex-direction:column;gap:16px;min-height:360px;padding:30px;background:var(--card,#fff);border:1px solid rgba(31,32,34,.06);border-radius:var(--r-card)}
 .fcard-h{font:300 clamp(2rem,1.4rem + 1.6vw,2.75rem)/1.05 var(--font-head);letter-spacing:-.035em;color:var(--ink)}
 .fcard-text{color:var(--muted);font-size:1.0625rem;line-height:1.55}
 .fcard-link a{color:var(--gold-light);font-weight:600}
@@ -212,7 +212,7 @@ html.no-js .site-nav{width:100%}
 .care-side h2{font-size:clamp(2.25rem,1.4rem + 3vw,4rem);max-width:10ch}
 .ctabs{display:none}
 .care-list{display:grid;gap:16px}
-.ccard{display:grid;gap:0;padding:10px;background:#fff;border:1px solid rgba(31,32,34,.06);border-radius:var(--r-panel);box-shadow:0 1px 2px rgba(31,32,34,.04),0 16px 36px -22px rgba(31,32,34,.2)}
+.ccard{display:grid;gap:0;padding:10px;background:var(--card,#fff);border:1px solid rgba(31,32,34,.06);border-radius:var(--r-panel);box-shadow:0 1px 2px rgba(31,32,34,.04),0 16px 36px -22px rgba(31,32,34,.2)}
 .ccard-img .media{aspect-ratio:4/3;border-radius:12px}
 .ccard-body{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:22px 14px 12px}
 .ccard-h{margin-top:12px;font:300 clamp(1.875rem,1.4rem + 1.6vw,2.5rem)/1.05 var(--font-head);letter-spacing:-.035em;color:var(--ink)}
@@ -245,9 +245,9 @@ html.no-js .site-nav{width:100%}
 .who-text>*+*{margin-top:22px}
 .who-text>.pill+h2{margin-top:20px}
 .ticks{display:grid;gap:10px}
-.ticks li{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#fff;border:1px solid rgba(31,32,34,.06);border-radius:10px;font-weight:500;color:var(--ink);max-width:none}
+.ticks li{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--card,#fff);border:1px solid rgba(31,32,34,.06);border-radius:10px;font-weight:500;color:var(--ink);max-width:none}
 .ticks .icon{flex:none;box-sizing:content-box;width:16px;height:16px;padding:6px;border-radius:50%;background:var(--accent);color:var(--gold-light);stroke-width:2}
-.note-card{padding:24px 26px;background:#fff;border:1px solid rgba(31,32,34,.06);border-radius:var(--r-card)}
+.note-card{padding:24px 26px;background:var(--card,#fff);border:1px solid rgba(31,32,34,.06);border-radius:var(--r-card)}
 .note-card h3{margin-bottom:8px;font:500 1.25rem/1.25 var(--font-head);letter-spacing:-.02em}
 .note-card p{color:var(--muted);font-size:1rem;line-height:1.55}
 .note-card p+p{margin-top:10px}
@@ -258,7 +258,7 @@ html.no-js .site-nav{width:100%}
 .faq-aside>*+*{margin-top:22px}
 .faq-aside>.pill+h2{margin-top:20px}
 .faq{display:grid;gap:10px}
-.faq-item{background:#fff;border:1px solid rgba(31,32,34,.06);border-radius:var(--r-card);padding:0 22px}
+.faq-item{background:var(--card,#fff);border:1px solid rgba(31,32,34,.06);border-radius:var(--r-card);padding:0 22px}
 .faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;padding:14px 0;cursor:pointer;list-style:none}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-q{font:500 1.1875rem/1.3 var(--font-head);letter-spacing:-.015em;color:var(--ink)}
@@ -284,7 +284,7 @@ html.no-js .site-nav{width:100%}
 @media (min-width:900px){.cta{grid-template-columns:1fr 1fr}.cta-text{padding:60px 56px;gap:24px}.cta-media{min-height:480px}}
 .enquiry-grid{display:grid;gap:14px;margin-top:14px;align-items:start}
 .enquiry-intro{display:grid;gap:14px;align-content:start}
-.form-card{padding:26px 20px;background:#fff;border:1px solid rgba(31,32,34,.06);border-radius:var(--r-panel)}
+.form-card{padding:26px 20px;background:var(--card,#fff);border:1px solid rgba(31,32,34,.06);border-radius:var(--r-panel)}
 @media (min-width:768px){.form-card{padding:40px}}
 @media (min-width:1024px){.enquiry-grid{grid-template-columns:5fr 7fr}.enquiry-intro{position:sticky;top:calc(var(--header-h) + 16px)}}
 
@@ -438,4 +438,110 @@ html.no-js .site-nav{width:100%}
   .who-name{font-size:1.375rem;margin-top:4px}
   .who-role{font-size:.8125rem;margin-top:2px}
   .who-card-h{font-size:.6875rem}
+}
+
+/* =====================================================================
+   Round 5
+   ===================================================================== */
+/* alternating section backgrounds */
+.section--bright{background:#fff;--card:var(--ivory)}
+.section--bright .svc,.section--bright .fcard,.section--bright .pcard,.section--bright .ccard,.section--bright .faq-item,.section--bright .ticks li,.section--bright .note-card{border-color:transparent;box-shadow:none}
+.section--bright .ccard-box{background:#fff}
+.section--bright .faq-pm,.section--bright .svc-icon{background:#fff}
+.section--bright .fcard--dark,.section--bright .pcard--dark{--card:var(--night)}
+.section--bright .btn--white-soft{background:var(--ivory)}
+.site-footer{background:#fff;margin-top:0;border-top:0}
+.section--bright+.section,.section+.section--bright{margin-top:0}
+
+/* hero to next section: more air */
+.hero{padding-bottom:clamp(40px,6vw,88px)}
+.strip{margin-top:12px}
+#situations{padding-top:clamp(40px,6vw,96px)}
+
+/* hero card height: not as tall on phones */
+@media (max-width:899px){.hero-card{height:clamp(420px,66svh,540px);min-height:0}}
+
+/* process: pinned while the ruler fills (tablet and up) */
+@media (min-width:768px){
+  .how-pin{height:230vh}
+  .how-stick{position:sticky;top:max(calc(var(--header-h) + 8px),calc(50svh - 280px))}
+}
+/* FAQ: pinned for a moment (desktop) */
+@media (min-width:1024px){
+  .faq-pin{height:165vh}
+  .faq-pin .faq-grid{position:sticky;top:max(calc(var(--header-h) + 12px),calc(50svh - 200px))}
+  .faq-aside{position:static}
+}
+
+/* client-care: photo and text never overlap */
+.ccard-img{position:relative;min-width:0}
+@media (min-width:700px){
+  .ccard{min-height:400px}
+  .ccard-img .media{position:absolute;inset:0;height:auto;min-height:0;aspect-ratio:auto}
+}
+.care-side h2{font-size:clamp(1.75rem,1.2rem + 1.7vw,2.75rem);max-width:none;line-height:1.1}
+
+/* founder: image and text columns the same height */
+.who-text>*+*{margin-top:16px}
+.who-text .body-lg{font-size:1.0625rem;line-height:1.55}
+.who-text .ticks{gap:8px}
+.who-text .ticks li{padding:10px 14px;font-size:.9375rem}
+.who-text .note-card{padding:18px 20px}
+.who-text .note-card h3{font-size:1.0625rem;margin-bottom:6px}
+.who-text .note-card p{font-size:.9375rem;line-height:1.5}
+@media (min-width:900px){
+  .who{grid-template-columns:5fr 6fr;gap:56px;align-items:stretch}
+  .who-media{min-height:100%}
+  .who-media .media{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+  .who-media .media img{object-position:50% 18%}
+}
+@media (max-width:899px){.who-media .media{aspect-ratio:5/6}}
+
+/* headings: tidy wraps, a little smaller where the column is narrow */
+h2{text-wrap:balance}
+.faq-aside h2{font-size:clamp(1.625rem,1.2rem + 1.5vw,2.625rem)}
+.who-text h2,.about-text h2{font-size:clamp(1.625rem,1.2rem + 1.7vw,2.75rem)}
+
+/* CTA: photo sits inside the panel with padding and rounded corners */
+.cta{padding:10px;gap:0}
+.cta-media{border-radius:calc(var(--r-panel) - 6px);overflow:hidden;margin-top:10px}
+.cta-media .media{border-radius:0}
+@media (min-width:900px){.cta{align-items:stretch}.cta-media{margin-top:0}}
+.cta h2{font-size:clamp(1.75rem,1.2rem + 2vw,3rem);line-height:1.08}
+
+/* footer description */
+.footer-statement{font:300 clamp(1.0625rem,.95rem + .3vw,1.25rem)/1.45 var(--font-body);letter-spacing:0;color:var(--muted);max-width:36ch}
+
+/* fees cards: tighter dark card */
+.fcard{padding:24px;gap:12px}
+.fcard-h{font-size:clamp(1.5rem,1.2rem + 1vw,2.125rem);line-height:1.1}
+.fcard-text{font-size:1rem;line-height:1.5}
+.fcard-foot{font-size:1rem;padding-top:16px}
+@media (min-width:900px){.fcard{min-height:280px}}
+
+/* form: compact fields */
+.form-card{padding:22px 18px}
+.field{margin-bottom:16px}
+.field label:not(.check){font-size:.9375rem}
+.help{font-size:.8125rem;margin:2px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{min-height:46px;padding:0 14px;font-size:.9375rem}
+textarea{padding:10px 14px;min-height:110px}
+select{padding-right:40px}
+.check{font-size:.9375rem;min-height:40px}
+.check input{width:20px;height:20px}
+.field--consent .help{margin-left:32px}
+@media (min-width:768px){.form-card{padding:32px}}
+
+/* mobile text scale */
+@media (max-width:640px){
+  h2{line-height:1.12}
+  .float-card{padding:14px 16px;max-width:min(250px,calc(100% - 24px));left:12px;bottom:12px}
+  .float-card-h{font-size:1.0625rem;line-height:1.25;margin-top:6px}
+  .body-lg{font-size:1rem;line-height:1.55}
+  .care-side h2{font-size:1.625rem}
+  .cta-text{padding:24px 14px 22px}
+  .cta h2{font-size:1.625rem}
+  .ccard-h{font-size:1.5rem}
+  .scale-step h3{font-size:1.25rem}
+  .pcard-top{padding-bottom:10px}
 }

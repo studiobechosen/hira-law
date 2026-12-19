@@ -24,6 +24,14 @@
     if (wide.addEventListener) wide.addEventListener('change', onWide);
   }
 
+  // ---- slow, smooth scrolling (Lenis); native scrolling when reduced motion is on ----
+  var lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new window.Lenis({ duration: 1.5, wheelMultiplier: 0.8, touchMultiplier: 1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+    var raf = function (time) { lenis.raf(time); window.requestAnimationFrame(raf); };
+    window.requestAnimationFrame(raf);
+  }
+
   // ---- word-by-word heading entrance (ease-out, staggered) ----
   var heads = d.querySelectorAll('.hero h1, main h2, .cta-title, .page-head h1');
   if (!reduce) {
@@ -123,6 +131,7 @@
       if (!t) return;
       e.preventDefault();
       var off = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      if (lenis) { lenis.scrollTo(t, { offset: -off, duration: 1.8 }); history.pushState(null, '', u.hash); return; }
       var from = window.pageYOffset, to = Math.max(0, t.getBoundingClientRect().top + from - off);
       var dur = Math.min(1400, 600 + Math.abs(to - from) * 0.25), t0 = null;
       root.style.scrollBehavior = 'auto';
@@ -143,8 +152,15 @@
     var mark = scale.querySelector('.scale-mark'), steps = scale.querySelectorAll('.scale-step'), n = steps.length, tick = false;
     var upd = function () {
       tick = false;
-      var r = scale.getBoundingClientRect(), vh = window.innerHeight;
-      var p = (vh * 0.8 - r.top) / (vh * 0.2 + r.height);
+      var r = scale.getBoundingClientRect(), vh = window.innerHeight, p;
+      var pin = scale.closest('.how-pin');
+      if (pin && window.innerWidth >= 768) {
+        var pr = pin.getBoundingClientRect(), span = pr.height - vh;
+        p = span > 0 ? -pr.top / span : 0;
+        p = (p - 0.06) / 0.8;
+      } else {
+        p = (vh * 0.8 - r.top) / (vh * 0.2 + r.height);
+      }
       p = Math.max(0, Math.min(1, p));
       mark.style.left = (p * 100) + '%';
       steps.forEach(function (s, i) { s.classList.toggle('is-on', p >= i / (n - 1) - 0.04); });

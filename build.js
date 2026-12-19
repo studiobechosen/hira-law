@@ -52,7 +52,7 @@ function emit(name, content, ext) {
 const cssFiles = ['tokens', 'base', 'components', 'sections', 'ui'].map((f) => read(`src/styles/${f}.css`)).join('\n');
 const assets = {
   css: emit('site', minCss(cssFiles), 'css'),
-  js: emit('site', read('src/js/site.js').replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n'), 'js'),
+  js: emit('site', read('src/js/vendor/lenis.min.js') + '\n' + read('src/js/site.js').replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n'), 'js'),
 };
 
 const ctx = { site, services, enabledServices, assets, esc, T };

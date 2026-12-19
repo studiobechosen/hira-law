@@ -31,7 +31,7 @@ export function stickyBar({ site, esc }) {
 export function footer({ site, esc }) {
   const reg = site.address
     ? `<p>Registered office: ${esc(site.address)}</p>`
-    : `<p>Registered office: <span data-placeholder title="To be confirmed with Arslan before launch">to be confirmed</span></p>`;
+    : (site.concept_notes ? `<p>Registered office: <span data-placeholder title="To be confirmed with Arslan before launch">to be confirmed</span></p>` : '');
   const contact = [];
   if (site.phone) contact.push(`<li><a href="tel:${esc(site.phone.replace(/\s/g, ''))}">${esc(site.phone)}</a></li>`);
   if (site.email) contact.push(`<li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>`);

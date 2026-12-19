@@ -163,7 +163,7 @@ export default function home({ site, copy, esc, T }) {
   </div>
 </section>
 
-<section class="section section--tight" id="services" aria-labelledby="situ-h">
+<section class="section section--tight section--bright" id="services" aria-labelledby="situ-h">
   <div class="container">
     <div class="sec-head reveal">
       <div>
@@ -202,7 +202,7 @@ export default function home({ site, copy, esc, T }) {
   </div>
 </section>
 
-<section class="section" id="fees" aria-labelledby="fees-h">
+<section class="section section--bright" id="fees" aria-labelledby="fees-h">
   <div class="container">
     <div class="sec-head reveal">
       <div>
@@ -212,12 +212,12 @@ export default function home({ site, copy, esc, T }) {
       <div class="sec-head-aside"><p class="body-lg">${esc(c.fees.body)}</p>${firstConv}</div>
     </div>
     <ul class="fee-grid reveal-group">${feeCards}</ul>
-    ${feeTodo ? `<div class="fee-todo reveal"><p class="fee-todo-h">${esc(feeTodo.h)}</p><p>${esc(feeTodo.text)}</p></div>` : ''}
+    ${feeTodo && site.concept_notes ? `<div class="fee-todo reveal"><p class="fee-todo-h">${esc(feeTodo.h)}</p><p>${esc(feeTodo.text)}</p></div>` : ''}
   </div>
 </section>
 
-<section class="section section--tight" id="how" aria-labelledby="how-h">
-  <div class="container">
+<section class="section section--tight section--pin" id="how" aria-labelledby="how-h">
+  <div class="container how-pin"><div class="how-stick">
     <div class="sec-head reveal">
       <div>
         ${pill('How we work')}
@@ -229,10 +229,10 @@ export default function home({ site, copy, esc, T }) {
       <div class="scale-top" aria-hidden="true">${stops}<div class="scale-ticks">${ticks}</div><span class="scale-mark" style="left:0%"></span></div>
       <ol class="scale-steps">${stepList}</ol>
     </div>
-  </div>
+  </div></div>
 </section>
 
-<section class="section" id="promise-care" aria-labelledby="care-h">
+<section class="section section--bright" id="promise-care" aria-labelledby="care-h">
   <div class="container">
     <div class="care">
       <div class="care-side">
@@ -274,8 +274,8 @@ export default function home({ site, copy, esc, T }) {
   </div>
 </section>
 
-<section class="section" id="faq" aria-labelledby="faq-h">
-  <div class="container">
+<section class="section section--bright" id="faq" aria-labelledby="faq-h">
+  <div class="container faq-pin">
     <div class="faq-grid">
       <div class="faq-aside">
         ${pill('FAQ')}
