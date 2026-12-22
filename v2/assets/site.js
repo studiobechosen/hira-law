@@ -126,34 +126,35 @@ function onScroll(){
   par.forEach(function(el){var r=el.parentNode.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;var p=(r.top+r.height/2-vh/2)/vh;el.style.transform='translate3d(0,'+(p*-8).toFixed(2)+'%,0)'});
   journey();strip();
 }
-/* journey pin */
-var jr=$('.journey'),jTrack=jr&&$('.jr-track',jr),jBar=jr&&$('.jr-bar i',jr),jMax=0;
-function jrSetup(){
-  if(!jr)return;
-  var small=w.innerWidth<900||reduce;
-  jr.classList.toggle('jr-static',small);
-  if(small){jr.style.height='';jTrack.style.transform='';return}
-  jMax=Math.max(0,jTrack.scrollWidth-w.innerWidth+0);
-  jr.style.height=(w.innerHeight+jMax+80)+'px';
+/* pinned horizontal rails (journey + gallery) */
+var rails=$$('.rail').map(function(sec){return {sec:sec,track:$('.rail-track',sec),barEl:$('.rail-bar i',sec),isJr:sec.classList.contains('journey'),stat:false}});
+function railSetup(){
+  var bar=parseFloat(getComputedStyle(root).getPropertyValue('--bar'))||30;
+  rails.forEach(function(r){
+    var small=reduce||(r.isJr&&w.innerWidth<900);
+    r.stat=small;r.sec.classList.toggle(r.isJr?'jr-static':'rail-static',small);
+    if(small){r.sec.style.height='';r.track.style.transform='';return}
+    r.top=bar;r.pinH=w.innerHeight-bar;r.max=Math.max(0,r.track.scrollWidth-w.innerWidth);
+    r.hold=r.pinH*.3;r.travel=r.max*1.3+60;
+    r.sec.style.height=Math.round(r.pinH+r.travel+2*r.hold)+'px';
+  });
 }
-function journey(){
-  if(!jr||jr.classList.contains('jr-static'))return;
-  var r=jr.getBoundingClientRect(),total=jr.offsetHeight-w.innerHeight;
-  var p=clamp(-(r.top-(parseFloat(getComputedStyle(root).getPropertyValue('--bar'))+72))/total,0,1);
-  jTrack.style.transform='translate3d('+(-p*jMax)+'px,0,0)';
-  if(jBar)jBar.style.transform='scaleX('+p+')';
+function railUpdate(){
+  rails.forEach(function(r){
+    if(r.stat)return;
+    var top=r.sec.getBoundingClientRect().top-r.top;
+    var sc=clamp(-top,0,r.travel+2*r.hold),m=clamp((sc-r.hold)/r.travel,0,1),e=.5-.5*Math.cos(Math.PI*m);
+    r.track.style.transform='translate3d('+(-e*r.max).toFixed(1)+'px,0,0)';
+    if(r.barEl)r.barEl.style.transform='scaleX('+e.toFixed(3)+')';
+  });
 }
-/* strip */
-var st=$('.strip'),stT=st&&$('.strip-t',st);
-function strip(){
-  if(!st||reduce)return;var r=st.getBoundingClientRect(),vh=w.innerHeight;if(r.bottom<0||r.top>vh)return;
-  var max=Math.max(0,stT.scrollWidth-w.innerWidth),p=clamp(1-(r.bottom)/(vh+r.height),0,1);
-  stT.style.transform='translate3d('+(-p*max)+'px,0,0)';
-}
+function journey(){railUpdate()}
+function strip(){}
 w.addEventListener('scroll',onScroll,{passive:true});
-w.addEventListener('resize',function(){jrSetup();onScroll()});
-w.addEventListener('load',function(){jrSetup();onScroll()});
-jrSetup();onScroll();
+w.addEventListener('resize',function(){railSetup();onScroll()});
+w.addEventListener('load',function(){railSetup();onScroll()});
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){railSetup();onScroll()});
+railSetup();onScroll();
 
 /* services hover peek */
 var peek=$('.svc-peek');
@@ -208,21 +209,41 @@ if(fd){
   show(0);
 }
 
-/* date helper */
-var dh=$('#datehelper');
+/* date helper + planner */
+var dh=$('#datehelper'),dInputs=$$('[data-dsync]');
 if(dh){
-  var inp=$('input[type=date]',dh),out=$('.tool-out',dh);
+  var out=$('.tool-out',dh),pl=$('#planner');
   var fmt=function(dt){return dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
-  var calc=function(){
-    if(!inp.value){out.innerHTML='<div class="big">Pick a date</div><small>Enter the date your current permission ends, as shown on your visa, eVisa or decision letter.</small>';return}
-    var end=new Date(inp.value+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);
-    var days=Math.round((end-now)/864e5),early=new Date(end);early.setDate(early.getDate()-28);
+  var sh=function(dt){return dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+  var addD=function(dt,n){var x=new Date(dt);x.setDate(x.getDate()+n);return x};
+  var calc=function(v){
+    if(!v){out.innerHTML='<div class="big">Pick a date</div><small>Enter the date your current permission ends, as shown on your visa, eVisa or decision letter.</small>';return}
+    var end=new Date(v+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);
+    var days=Math.round((end-now)/864e5),early=addD(end,-28);
     var pct=days<=0?100:clamp(100-(days/90)*100,2,100);
     if(days<0){out.innerHTML='<div class="big">That date has passed</div><small>If your permission has ended, time can matter a great deal. Please <a style="color:#E3C07A" href="/contact/?topic=refusals-and-appeals">contact us promptly</a> or take advice today.</small>'}
     else{out.innerHTML='<div class="big">'+days+' day'+(days===1?'':'s')+' left</div><small>Many in-UK extension applications can be made from about 28 days before permission ends: <b style="color:#fff">'+(early<=now?'that window is already open':fmt(early))+'</b>. Your route may differ, so check the guidance for it on GOV.UK.</small><div class="tl" role="presentation"><i style="width:0"></i></div>';
       var bar=$('.tl i',out);requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.width=pct+'%'})})}
   };
-  inp.addEventListener('input',calc);calc();
+  var plan=function(v){
+    if(!pl)return;
+    if(!v){pl.innerHTML='<p class="pl-empty">Choose a date to see your timeline.</p>';return}
+    var end=new Date(v+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);
+    if(end<now){pl.innerHTML='<p class="pl-empty">That date has passed. Please speak to a regulated adviser promptly.</p>';return}
+    var open=addD(end,-28),prep=addD(open,-14),ev=[{d:now,t:'Today',n:'Where you are now.'}];
+    if(prep>now)ev.push({d:prep,t:'Start gathering',n:'A planning suggestion: begin collecting documents.'});
+    if(open>now)ev.push({d:open,t:'Window may open',n:'Many in-UK extensions can be made from about now. Check your route.',e:0});
+    ev.push({d:end,t:'Permission ends',n:'The date on your visa, eVisa or letter.',e:1});
+    var span=Math.max(1,end-now);
+    var li=ev.map(function(x,i){var p=((x.d-now)/span*100);p=clamp(p,0,100);
+      var cls=(i%2?'down':'up')+(i===0?' first':'')+(i===ev.length-1?' last end':'');
+      return '<li class="'+cls+'" style="--p:'+p.toFixed(1)+'%"><b>'+sh(x.d)+'</b><strong>'+x.t+'</strong><span>'+x.n+'</span></li>'}).join('');
+    pl.innerHTML='<div class="pl-fill"></div><ol class="pl-list">'+li+'</ol>';
+    var f=$('.pl-fill',pl);requestAnimationFrame(function(){requestAnimationFrame(function(){f.style.width='100%'})});
+  };
+  var upd=function(src){var v=src.value;dInputs.forEach(function(i){if(i!==src)i.value=v});calc(v);plan(v)};
+  dInputs.forEach(function(i){i.addEventListener('input',function(){upd(i)})});
+  calc('');plan('');
 }
 
 /* multi-step enquiry form */
@@ -250,6 +271,11 @@ if(toc.length){
 
 /* footer wordmark fit */
 var wm=$('.wordmark');
-function fit(){if(!wm)return;var sp=wm.firstElementChild;wm.style.fontSize='100px';var cw=wm.clientWidth-4,tw=sp.getBoundingClientRect().width||1;wm.style.fontSize=(100*cw/tw)+'px'}
+function fit(){
+  if(!wm)return;var sp=wm.firstElementChild,cw=wm.clientWidth;if(!cw)return;
+  var F=clamp(cw*.15,40,200);wm.style.fontSize=F+'px';sp.style.letterSpacing='0px';sp.style.marginRight='0px';
+  var tw=sp.getBoundingClientRect().width,n=(sp.getAttribute('data-t')||'Hira Law').length,ls=(cw-tw)/(n-1);
+  sp.style.letterSpacing=ls.toFixed(2)+'px';sp.style.marginRight=(-ls).toFixed(2)+'px';
+}
 if(wm){fit();w.addEventListener('resize',fit);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit)}
 })();
