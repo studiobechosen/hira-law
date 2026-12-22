@@ -30,6 +30,8 @@ $$('[data-split]').forEach(function(el){
     $$(':scope > *',node);
     Array.prototype.slice.call(node.childNodes).forEach(function(n){
       if(n.nodeType===3){
+        var pm=n.textContent.match(/^[,.;:!?)\u201d\u2019]+/),pv=n.previousSibling;
+        if(pm&&pv&&pv.nodeType===1){var lw=pv.querySelectorAll('.wd>span');if(lw.length){lw[lw.length-1].textContent+=pm[0];n.textContent=n.textContent.slice(pm[0].length);if(!n.textContent)return}}
         var frag=d.createDocumentFragment();
         n.textContent.split(/(\s+)/).forEach(function(tok){
           if(!tok)return;
