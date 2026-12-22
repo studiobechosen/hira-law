@@ -524,3 +524,22 @@ p,li{text-wrap:pretty}
 }
 .card .ph,.strip-t .ph,.split2 .ph{background:#E0D9C6}
 .steps-v h3,.prose .steps-v h3{margin:2px 0 4px}.steps-v p{margin:0}
+
+/* round 3 */
+.dark .panel label,.dark .panel .chk,.dark .panel .hint,.dark .panel p{color:var(--text)}
+.dark .panel a{color:var(--brass-dk)}
+.dark .panel .hint{color:var(--muted)}
+.dark .panel input,.dark .panel select,.dark .panel textarea{color:var(--text)}
+.fig{margin:0 0 clamp(48px,6vw,88px)}
+.fig .ph{aspect-ratio:21/9;border-radius:var(--r-lg);overflow:hidden;background:#E0D9C6}
+.fig img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.fig:hover img{transform:scale(1.04)}
+.fig-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px);margin-bottom:clamp(48px,6vw,88px)}
+.fig-pair .fig{margin:0}.fig-pair .fig .ph{aspect-ratio:4/3}
+.fig.in-prose{margin:2em 0}.fig.in-prose .ph{aspect-ratio:16/8}
+@media(max-width:640px){.fig .ph{aspect-ratio:4/3}.fig-pair{grid-template-columns:1fr}.fig-pair .fig .ph{aspect-ratio:16/10}.fig.in-prose .ph{aspect-ratio:16/10}}
+@media(max-width:960px){
+ html{scroll-padding-bottom:96px}
+ .ftr{padding-bottom:calc(28px + 84px + env(safe-area-inset-bottom,0px))}
+ .thanks{padding-bottom:84px}
+}
